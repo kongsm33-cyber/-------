@@ -1,13 +1,9 @@
-import { BattleState } from "../battle/BattleState.js";
-
 const C = { teal: 0x132b2e, walnut: 0x4a3025, brass: 0xc9a45c, ivory: "#E9DDC5", attack: 0xb94a4a, skill: 0x4f7894, power: 0x9b6da8 };
 
-export class BattleScene extends Phaser.Scene {
+class BattleScene extends Phaser.Scene {
   constructor() { super("battle"); }
-  preload() { this.load.image("first-floor", "assets/images/firstfloor.jpeg"); }
   create() {
     this.state = new BattleState(); this.cardViews = new Map();
-    this.add.image(640, 360, "first-floor").setDisplaySize(1280, 720); this.add.rectangle(640, 360, 1280, 720, C.teal, .47);
     this.hud(); this.combatants(); this.controls(); this.render();
   }
   text(x, y, value, size = 16, color = C.ivory, style = {}) { return this.add.text(x, y, value, { fontFamily: "Malgun Gothic, Arial", fontSize: `${size}px`, color, ...style }); }

@@ -7,8 +7,49 @@
     <link rel="stylesheet" href="assets/styles/game.css" />
   </head>
   <body>
-    <main id="game-shell"><div id="game"></div></main>
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
-    <script type="module" src="src/game.js"></script>
+    <main id="game-shell">
+      <div id="game"></div>
+      <p id="game-error" hidden></p>
+    </main>
+    <script>
+      const phaserSources = [
+        "https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js",
+      ];
+
+      function startGame() {
+        const sources = ["src/data/mathCards.js", "src/battle/BattleState.js", "src/scenes/BattleScene.js", "src/game.js"];
+        function loadScript(index) {
+          if (index === sources.length) return;
+          const script = document.createElement("script");
+          script.src = sources[index];
+          script.onload = () => loadScript(index + 1);
+          script.onerror = () => {
+            const error = document.querySelector("#game-error");
+            error.hidden = false;
+            error.textContent = "게임 파일을 불러오지 못했습니다. 파일이 모두 있는지 확인하세요.";
+          };
+          document.body.append(script);
+        }
+        loadScript(0);
+      }
+
+      function loadPhaser(index) {
+        if (index === phaserSources.length) {
+          const error = document.querySelector("#game-error");
+          error.hidden = false;
+          error.textContent = "게임 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침하세요.";
+          return;
+        }
+
+        const phaserScript = document.createElement("script");
+        phaserScript.src = phaserSources[index];
+        phaserScript.onload = startGame;
+        phaserScript.onerror = () => loadPhaser(index + 1);
+        document.head.append(phaserScript);
+      }
+
+      loadPhaser(0);
+    </script>
   </body>
 </html>

@@ -3,7 +3,7 @@ const A = (id, name, cost, text, effects, rarity, tags) => card(id, name, "공�
 const S = (id, name, cost, text, effects, rarity, tags) => card(id, name, "스킬", cost, text, effects, rarity, tags);
 const P = (id, name, cost, text, effects, rarity, tags) => card(id, name, "파워", cost, text, effects, rarity, tags);
 
-export const MATH_CARDS = [
+const MATH_CARDS = [
   A("strike", "기본 계산", 1, "피해를 6 줍니다.", [{ damage: 6 }], "시작", ["계산"]),
   S("defend", "균형", 1, "방어도를 5 얻습니다.", [{ block: 5 }], "시작"),
   A("bash", "약점 포착", 2, "피해를 8 줍니다. 취약을 2 부여합니다.", [{ damage: 8 }, { weakTarget: 2 }], "시작"),
@@ -81,7 +81,7 @@ export const MATH_CARDS = [
   P("juggernaut", "반격 시스템", 2, "방어도를 얻을 때마다 피해 5를 줍니다.", [{ power: "juggernaut", value: 5 }], "희귀"),
 ];
 
-export const STATUS_CARDS = {
+const STATUS_CARDS = {
   "부상": S("injury", "부상", 0, "사용할 수 없습니다.", [], "상태이상", ["status", "unplayable"]),
   "어지러움": S("dazed", "어지러움", 0, "사용할 수 없습니다. 소멸.", [], "상태이상", ["status", "unplayable", "ethereal", "exhaust"]),
   "화상": S("burn", "화상", 0, "턴 종료 시 피해를 2 받습니다.", [{ burn: 2 }], "상태이상", ["status"]),

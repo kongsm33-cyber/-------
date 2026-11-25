@@ -1,9 +1,7 @@
-import { MATH_CARDS, STATUS_CARDS } from "../data/mathCards.js";
-
 const shuffle = (cards) => Phaser.Utils.Array.Shuffle(cards);
 const clone = (card) => ({ ...card, effects: card.effects.map((effect) => ({ ...effect })), currentCost: card.cost });
 
-export class BattleState {
+class BattleState {
   constructor() { this.reset(); }
 
   reset() {
