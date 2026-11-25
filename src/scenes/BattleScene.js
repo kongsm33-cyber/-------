@@ -86,17 +86,21 @@ class BattleScene extends Phaser.Scene {
     this.end.add([frame, bg, this.text(0, -1, "턴 종료", 19, C.ivory, { fontStyle: "bold", stroke: "#0c1d1e", strokeThickness: 3 }).setOrigin(.5)]);
     bg.on("pointerdown", () => { this.state.endTurn(); this.render(); });
     this.restart = this.text(1122, 650, "새 전투", 13, "#C9A45C").setOrigin(.5).setInteractive({ useHandCursor: true }); this.restart.on("pointerdown", () => { this.state.reset(); this.render(); });
-    [["덱", "draw", 62], ["버림", "discard", 1122]].forEach(([label, name, x]) => {
-      this.add.image(x, name === "draw" ? 670 : 570, name === "draw" ? "drawDeck" : "discardDeck").setDisplaySize(name === "draw" ? 104 : 135, name === "draw" ? 70 : 90);
-      this.text(x, name === "draw" ? 634 : 558, label, 14, C.ivory, { fontStyle: "bold", stroke: "#132b2e", strokeThickness: 3 }).setOrigin(.5);
-      this[`${name}Count`] = this.text(x, name === "draw" ? 686 : 580, "", 21, C.ivory, { fontStyle: "bold", stroke: "#132b2e", strokeThickness: 4 }).setOrigin(.5);
+    [["덱", "draw", 62], ["버림", "discard", 1168]].forEach(([label, name, x]) => {
+      const isDiscard = name === "discard", y = isDiscard ? 625 : 670;
+      this.add.image(x, y, isDiscard ? "discardDeck" : "drawDeck").setDisplaySize(isDiscard ? 135 : 104, isDiscard ? 90 : 70);
+      if (isDiscard) this.discardCount = this.text(x, 565, "", 18, C.ivory, { fontStyle: "bold", stroke: "#132b2e", strokeThickness: 4 }).setOrigin(.5);
+      else {
+        this.text(x, 634, label, 14, C.ivory, { fontStyle: "bold", stroke: "#132b2e", strokeThickness: 3 }).setOrigin(.5);
+        this.drawCount = this.text(x, 686, "", 21, C.ivory, { fontStyle: "bold", stroke: "#132b2e", strokeThickness: 4 }).setOrigin(.5);
+      }
     });
     this.exhaustCount = this.text(1218, 715, "", 12, C.ivory).setOrigin(.5, 1);
   }
   render() {
     const { player: p, enemy: e } = this.state; this.playerHp.setText(`${p.hp} / ${p.maxHp}`); this.gold.setText(`${p.gold}`); this.energy.setText(`${p.energy} / 3`); this.renderPlayerStatus(p); this.enemyStats.setText(`체력 ${e.hp} / ${e.maxHp} · 방어도 ${e.block}`); this.intent.setText(e.intent.type === "attack" ? `의도: 공격 ${e.intent.amount}` : `의도: 방어 ${e.intent.amount}`); this.message.setText(this.state.hand.length > 9 ? "손패 최대 9장 · 버릴 카드 1장을 선택하세요" : this.state.message);
     this.message.setVisible(this.message.text.length > 0);
-    this.drawCount.setText(this.state.drawPile.length); this.discardCount.setText(this.state.discardPile.length); this.exhaustCount.setText(`소멸 ${this.state.exhaustPile.length}`); this.restart.setVisible(this.state.won || p.hp <= 0);
+    this.drawCount.setText(this.state.drawPile.length); this.discardCount.setText(`버림 ${this.state.discardPile.length}`); this.exhaustCount.setText(`소멸 ${this.state.exhaustPile.length}`); this.restart.setVisible(this.state.won || p.hp <= 0);
     this.cardViews.forEach((view) => view.destroy()); this.cardViews.clear(); this.state.hand.forEach((card, index) => this.card(card, index));
     if (this.state.won && !this.overlay) { this.overlay = this.add.container(640, 350); this.overlay.add([this.add.rectangle(0, 0, 410, 110, C.teal, .98).setStrokeStyle(2, C.brass), this.text(0, -18, "전투 승리", 30, "#C9A45C", { fontStyle: "bold" }).setOrigin(.5), this.text(0, 26, "골드 25 획득", 18).setOrigin(.5)]); }
     if (!this.state.won && this.overlay) { this.overlay.destroy(); this.overlay = null; }

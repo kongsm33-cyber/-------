@@ -1,6 +1,7 @@
-new Phaser.Game({
+const battleGame = new Phaser.Game({
   type: Phaser.CANVAS, parent: "game", width: 1280, height: 720, transparent: true,
   scene: [BattleScene], scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  callbacks: { postBoot: (game) => window.oneStore.attachGame(game) },
 });
 
 function positionLibrarian() {

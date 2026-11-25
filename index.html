@@ -12,31 +12,54 @@
       <img id="librarian" src="assets/images/librarian-large-face.png" alt="" />
       <p id="game-error" hidden></p>
     </main>
-    <script>
+    <script type="module">
+      import { createOneStore } from "./src/oneStore.js";
+
       const phaserSources = [
         "https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js",
         "https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js",
       ];
 
+      const oneStore = createOneStore();
+      window.oneStore = oneStore;
+      try {
+        const { createSDK } = await import("https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js");
+        await oneStore.initialize(createSDK);
+      } catch (error) {
+        console.warn("원스토어 SDK 없이 실행합니다.", error);
+      }
+
+      let loaded = 0;
+      function reportLoaded() { oneStore.progress(Math.floor(++loaded / 7 * 100)); }
+
       function startGame() {
-        const sources = ["src/data/mathCards.js", "src/battle/BattleState.js", "src/scenes/BattleScene.js", "src/game.js"];
+        const sources = ["src/data/mathCards.js", "src/battle/BattleState.js", "src/scenes/BattleScene.js"];
         const images = { energy: "assets/images/energy-token.png", drawDeck: "assets/images/draw-deck.png", discardDeck: "assets/images/discard-deck.png" };
         window.battleImages = {};
         function loadScript(index) {
-          if (index === sources.length) return;
+          if (index === sources.length) {
+            oneStore.start().finally(() => {
+              const script = document.createElement("script");
+              script.src = "src/game.js";
+              script.onerror = showScriptError;
+              document.body.append(script);
+            });
+            return;
+          }
           const script = document.createElement("script");
           script.src = sources[index];
-          script.onload = () => loadScript(index + 1);
-          script.onerror = () => {
-            const error = document.querySelector("#game-error");
-            error.hidden = false;
-            error.textContent = "게임 파일을 불러오지 못했습니다. 파일이 모두 있는지 확인하세요.";
-          };
+          script.onload = () => { reportLoaded(); loadScript(index + 1); };
+          script.onerror = showScriptError;
           document.body.append(script);
+        }
+        function showScriptError() {
+          const error = document.querySelector("#game-error");
+          error.hidden = false;
+          error.textContent = "게임 파일을 불러오지 못했습니다. 파일이 모두 있는지 확인하세요.";
         }
         Promise.all(Object.entries(images).map(([key, src]) => new Promise((resolve, reject) => {
           const image = new Image();
-          image.onload = () => { window.battleImages[key] = image; resolve(); };
+          image.onload = () => { window.battleImages[key] = image; reportLoaded(); resolve(); };
           image.onerror = reject;
           image.src = src;
         }))).then(() => loadScript(0)).catch(() => {
@@ -56,7 +79,7 @@
 
         const phaserScript = document.createElement("script");
         phaserScript.src = phaserSources[index];
-        phaserScript.onload = startGame;
+        phaserScript.onload = () => { reportLoaded(); startGame(); };
         phaserScript.onerror = () => loadPhaser(index + 1);
         document.head.append(phaserScript);
       }

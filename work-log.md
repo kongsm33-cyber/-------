@@ -20,3 +20,6 @@
 2026-11-25 15:39:08 / 턴 종료 버튼 질감과 버림 더미 크기 조정 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 기존 목재·황동 테마의 층과 음영을 더하고 버림 이미지를 비율에 맞춰 확대함
 2026-11-25 15:41:10 / 버림 더미를 턴 종료 버튼 아래로 이동 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 더미와 수치를 함께 배치하고 새 전투 버튼과 겹치지 않도록 조정함
 2026-11-25 15:42:58 / 버림 아이콘 위에 이름과 수치 표시 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 버림 상태를 아이콘과 한 묶음으로 표시함
+2026-11-25 15:55:05 / 버림 더미 위치와 라벨 조정 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 턴 종료 버튼 하단선과 화면 하단의 중간 높이에 오른쪽 정렬하고, 아이콘 위에 버림 수치를 표시함
+2026-11-25 16:08:54 / 출시 정책 명세 추가 / spec.md, prompt.txt, work-log.md / 요청한 GitHub Pages 배포, 원스토어 SDK 연동, 일반 브라우저 정책과 광고·결제 제외만 명세 끝에 기록함
+2026-11-25 16:12:58 / 원스토어 웹게임 SDK 기본 연동 / index.html, src/oneStore.js, src/game.js, prompt.txt, work-log.md / SDK 초기화 및 실제 로딩 진행과 게임 정지·재개를 연결하고 일반 브라우저 대체 경로를 유지함
