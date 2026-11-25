@@ -9,6 +9,7 @@
   <body>
     <main id="game-shell">
       <div id="game"></div>
+      <img id="librarian" src="assets/images/librarian-large-face.png" alt="" />
       <p id="game-error" hidden></p>
     </main>
     <script>
@@ -19,6 +20,8 @@
 
       function startGame() {
         const sources = ["src/data/mathCards.js", "src/battle/BattleState.js", "src/scenes/BattleScene.js", "src/game.js"];
+        const images = { energy: "assets/images/energy-token.png", drawDeck: "assets/images/draw-deck.png", discardDeck: "assets/images/discard-deck.png" };
+        window.battleImages = {};
         function loadScript(index) {
           if (index === sources.length) return;
           const script = document.createElement("script");
@@ -31,7 +34,16 @@
           };
           document.body.append(script);
         }
-        loadScript(0);
+        Promise.all(Object.entries(images).map(([key, src]) => new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => { window.battleImages[key] = image; resolve(); };
+          image.onerror = reject;
+          image.src = src;
+        }))).then(() => loadScript(0)).catch(() => {
+          const error = document.querySelector("#game-error");
+          error.hidden = false;
+          error.textContent = "전투 이미지를 불러오지 못했습니다. 이미지 파일을 확인하세요.";
+        });
       }
 
       function loadPhaser(index) {

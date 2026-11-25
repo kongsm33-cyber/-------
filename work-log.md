@@ -8,3 +8,15 @@
 2026-11-25 12:12:36 / 빈 전투 화면의 Phaser 로드 경로 보완 / index.html, assets/styles/game.css, prompt.txt, work-log.md / 전투 씬 구현은 존재하므로 CDN 실패 시 대체 CDN을 시도하고 실패 원인을 표시하도록 진입점을 보강함
 2026-11-25 14:50:11 / 전투 화면이 보이지 않는 문제 수정 / index.html, assets/styles/game.css, src/data/mathCards.js, src/battle/BattleState.js, src/scenes/BattleScene.js, src/game.js, prompt.txt, work-log.md / 숨겨진 오류 화면이 캔버스를 덮는 CSS와 로컬 파일에서 차단되는 모듈 로드를 수정함
 2026-11-25 14:51:58 / 기존 도서관 배경 표시 수정 / assets/styles/game.css, src/game.js, src/scenes/BattleScene.js, prompt.txt, work-log.md / 로컬 파일에서도 배경 이미지를 표시하도록 캔버스 배경으로 적용하고 게임 화면을 투명하게 설정함
+2026-11-25 14:59:02 / 사서 플레이어와 호흡 애니메이션 추가 / index.html, assets/images/librarian.png, assets/styles/game.css, src/game.js, src/scenes/BattleScene.js, prompt.txt, work-log.md / 참고 이미지의 의상과 도서관 분위기를 살린 투명 이미지를 생성하고 플레이어 위치에 배치함
+2026-11-25 15:01:46 / 사서 캐릭터의 색상과 폭 수정 / index.html, assets/images/librarian-monochrome.png, assets/styles/game.css, prompt.txt, work-log.md / 참고 이미지의 흰 코트와 회색조를 반영하고 캐릭터의 화면상 폭을 넓혀 배경과 구분함
+2026-11-25 15:03:35 / 사서 이미지 비율 복원 및 좌우 반전 / assets/styles/game.css, prompt.txt, work-log.md / 기존 이미지를 유지하고 비율을 보존하며 움직임은 위치 변화로 표현함
+2026-11-25 15:05:16 / 얼굴을 크게 표현한 사서 이미지 적용 / index.html, assets/images/librarian-large-face.png, prompt.txt, work-log.md / 기존 흑백 디자인을 유지하면서 작은 화면에서도 얼굴이 보이도록 캐릭터 비율을 새로 그림
+2026-11-25 15:08:51 / 상단 상태 바와 손패 왼쪽 에너지 표시 / src/scenes/BattleScene.js, src/battle/BattleState.js, prompt.txt, work-log.md / 이름·체력·골드를 상단에 배치하고 에너지를 손패 옆에 강조하며 전투 보상을 골드에 반영함
+2026-11-25 15:15:14 / 플레이어 체력바와 방어도·상태 아이콘 표시 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 전투 상태에 따라 체력 게이지와 유효한 방어도·효과만 표시함
+2026-11-25 15:22:56 / 부채꼴 손패와 최대 손패 버리기 및 더미 배치 / src/scenes/BattleScene.js, src/battle/BattleState.js, spec.md, tasks.md, prompt.txt, work-log.md / 요청한 9장 제한과 10장 선택을 명세에 기록하고 카드 수에 따른 배치를 적용함
+2026-11-25 15:32:15 / 에너지 및 덱 이미지 교체 / index.html, src/game.js, src/scenes/BattleScene.js, assets/images/energy-token.png, assets/images/draw-deck.png, assets/images/discard-deck.png, prompt.txt, work-log.md / 숫자를 겹쳐 표시할 노란 에너지와 구분되는 카드 더미 이미지를 적용함
+2026-11-25 15:37:26 / 턴 시작 안내 문구 제거 / src/battle/BattleState.js, src/scenes/BattleScene.js, prompt.txt, work-log.md / 일반 턴 안내만 지우고 손패 초과 등 필요한 안내는 유지함
+2026-11-25 15:39:08 / 턴 종료 버튼 질감과 버림 더미 크기 조정 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 기존 목재·황동 테마의 층과 음영을 더하고 버림 이미지를 비율에 맞춰 확대함
+2026-11-25 15:41:10 / 버림 더미를 턴 종료 버튼 아래로 이동 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 더미와 수치를 함께 배치하고 새 전투 버튼과 겹치지 않도록 조정함
+2026-11-25 15:42:58 / 버림 아이콘 위에 이름과 수치 표시 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 버림 상태를 아이콘과 한 묶음으로 표시함

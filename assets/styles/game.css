@@ -33,3 +33,18 @@ canvas {
 }
 
 #game-error[hidden] { display: none; }
+
+#librarian {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  object-fit: contain;
+  object-position: bottom;
+  transform-origin: center bottom;
+  animation: breathe .5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from { transform: scaleX(-1) translateY(0); }
+  to { transform: scaleX(-1) translateY(-2px); }
+}
