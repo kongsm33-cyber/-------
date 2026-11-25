@@ -3,3 +3,5 @@
 2026-11-18 16:23:09 / 배경 이미지 생성 프롬프트 추가 / design.md, prompt.txt, work-log.md / 기존 색상·배치 지침을 반영하고 전투 UI와 글자 요소는 생성 대상에서 제외함
 2026-11-18 16:37:48 / MVP 미완료 작업 목록 재작성 / tasks.md, prompt.txt, work-log.md / 기존 tasks.md가 없어 모든 MVP 항목을 독립 검증 가능한 단위와 Live Server 확인 기준으로 분해함
 2026-11-18 16:40:52 / Phaser 실행 진입점과 전투 화면 골격 구현 / index.html, assets/styles/game.css, src/game.js, src/scenes/BattleScene.js, tasks.md, prompt.txt, work-log.md / 전체 MVP는 큰 범위이므로 첫 기반 작업만 디자인 초안과 제공된 1층 배경에 맞춰 모듈화함
+2026-11-18 16:56:37 / 수학 카드 75장과 단일 전투 루프 구현 / index.html, src/game.js, src/data/mathCards.js, src/battle/BattleState.js, src/scenes/BattleScene.js, tasks.md, prompt.txt, work-log.md / MATH.md의 수치와 효과를 데이터화하고 명세의 3에너지·5드로우·적 의도·턴 종료 규칙을 전투 상태에 연결함
+2026-11-18 16:59:11 / 첨부 전투 배경 이미지 반영 상태 확인 / prompt.txt, work-log.md / firstfloor.jpeg가 이미 전투 씬의 배경으로 연결되어 있고 design.md의 시각 조건과 일치함
