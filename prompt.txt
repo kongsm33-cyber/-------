@@ -70,3 +70,4 @@ initializeAsync 결과에 err가 있으면 원스토어 앱이 아닌 것으로 
 로딩 진행률을 setLoadingProgress로 알려 주고, 로딩이 끝나면 startGameAsync를 호출해 줘.\
 pause 때는 게임과 소리를 멈추고 resume 때 다시 시작해 줘.\
 광고와 결제는 넣지 마. 고치기 전에 무엇을 바꿀지 먼저 보여 줘.\
+2026-11-25 16:29:08 index.html이 갑자기 실행이 안돼.

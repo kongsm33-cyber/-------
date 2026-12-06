@@ -23,3 +23,4 @@
 2026-11-25 15:55:05 / 버림 더미 위치와 라벨 조정 / src/scenes/BattleScene.js, prompt.txt, work-log.md / 턴 종료 버튼 하단선과 화면 하단의 중간 높이에 오른쪽 정렬하고, 아이콘 위에 버림 수치를 표시함
 2026-11-25 16:08:54 / 출시 정책 명세 추가 / spec.md, prompt.txt, work-log.md / 요청한 GitHub Pages 배포, 원스토어 SDK 연동, 일반 브라우저 정책과 광고·결제 제외만 명세 끝에 기록함
 2026-11-25 16:12:58 / 원스토어 웹게임 SDK 기본 연동 / index.html, src/oneStore.js, src/game.js, prompt.txt, work-log.md / SDK 초기화 및 실제 로딩 진행과 게임 정지·재개를 연결하고 일반 브라우저 대체 경로를 유지함
+2026-11-25 16:29:08 / index.html 실행 중단 원인 진단 / prompt.txt, work-log.md / 자바스크립트 문법은 정상이나 외부 SDK 초기화를 Phaser 이전에 무기한 대기하는 구조가 일반 브라우저 실행을 막을 수 있음을 확인함
