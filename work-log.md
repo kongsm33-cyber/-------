@@ -23,3 +23,20 @@
 2026-12-09 02:10 / 밈 및 특성 설명 용어 정리 / src/meme/data.js, spec.md, prompt.txt, work-log.md / 불꽃을 고구마로, 빙결을 기절로 수정하고 중복 설명을 제거했다.
 2026-12-09 02:11 / L을 가져가 이미지 파란색으로 변경 / assets/images/attacks/l-take-area-03.png, src/meme/data.js, src/meme/scene.js, spec.md, design.md, prompt.txt, work-log.md / 파란색 시안을 생성하고 선택지와 공격 이미지에 연결했다.
 2026-12-09 02:13 / L을 가져가 특성 이름 및 선택 효과음 적용 / src/meme/data.js, spec.md, prompt.txt, work-log.md / 요청한 이름으로 표시하고 보유한 L 선택 효과음을 연결했다.
+2026-12-09 02:24 / 깡 위성용 상체 이미지 제작 / assets/images/attacks/kkang-orbit-01.png, prompt.txt, work-log.md / 참고 사진의 고글과 두 팔을 모은 자세를 정사각형 게임 이미지로 표현했다.
+2026-12-09 02:27 / 깡 두 번째 자세 이미지 제작 / assets/images/attacks/kkang-orbit-02.png, prompt.txt, work-log.md / 참고 사진의 자세를 기존 깡 이미지와 같은 그림체로 표현했다.
+2026-12-09 02:29 / 깡 세 번째 자세 이미지 제작 / assets/images/attacks/kkang-orbit-03.png, prompt.txt, work-log.md / 참고 사진의 표정과 손을 든 자세를 기존 깡 이미지와 같은 그림체로 표현했다.
+2026-12-09 02:30 / 깡 위성 구현을 위한 수치와 특성 조사 / prompt.txt, work-log.md / 기존 네 밈 제한과 적 체력 공식을 확인하고 위성 참고 수치를 조사했다.
+2026-12-09 02:32 / 깡 위성 회전 공격과 세 특성 구현 / index.html, src/meme/data.js, src/meme/kkang.js, src/meme/scene.js, spec.md, design.md, tasks.md, prompt.txt, work-log.md / 세 이미지를 균등하게 회전시키고 위성 특성과 적 체력 가중치를 적용했다.
+2026-12-09 02:34 / 깡 이미지 순서 확인 및 특성 이름 변경 / src/meme/data.js, spec.md, design.md, prompt.txt, work-log.md / 1·2·3 반복과 빅 깡의 첫 이미지 사용을 검증하고 특성 이름을 수정했다.
+2026-12-09 02:39 / 낙뢰형 L을 가져가 시안 제작 및 수치 조사 / assets/images/attacks/l-lightning-outline-01.png, assets/images/attacks/l-lightning-outline-02.png, prompt.txt, work-log.md / 겹침을 줄이는 푸른 선 효과를 시험하고 낙뢰 기반 교체 범위를 확인했다.
+2026-12-09 02:44 / L을 가져가를 낙뢰형 공격으로 교체 / index.html, src/meme/data.js, src/meme/scene.js, src/meme/take-l.js, spec.md, design.md, tasks.md, prompt.txt, work-log.md / 기존 장판과 기절을 제거하고 첫 굵은 선 이미지, 낙뢰 및 새 특성 이름을 적용했다.
+2026-12-09 02:46 / 얼어붙은 한강 장판 이미지 시안 제작 / assets/images/attacks/frozen-hangang-01.png, prompt.txt, work-log.md / 불규칙한 얼음 바닥과 오른쪽 아래 작은 고양이를 표현했다.
+2026-12-09 02:48 / 한강 장판 고양이 크기 확대 / assets/images/attacks/frozen-hangang-02.png, prompt.txt, work-log.md / 고양이를 오른쪽 아래에 유지하면서 게임 화면에서 알아보기 쉽게 키웠다.
+2026-12-09 02:50 / 한강 특성 이름 정리와 깡 회전 속도 및 효과음 점검 / src/meme/kkang.js, src/meme/data.js, spec.md, tasks.md, prompt.txt, work-log.md / 깡 속도를 1.3배로 늘리고 현재 구현된 밈의 효과음 파일 연결을 확인했다.
+2026-12-09 02:55 / 한강 밈 구현 및 L 이펙트 투명 배경 적용 / index.html, assets/images/attacks/l-lightning-outline-03.png, src/meme/data.js, src/meme/scene.js, src/meme/hangang.js, spec.md, design.md, tasks.md, prompt.txt, work-log.md / 한강 지속 피해와 세 특성 및 체력 가중치를 적용하고 L 이미지의 검은 면을 투명화했다.
+2026-12-09 02:56 / L 특성 이름 변경 및 깡 이미지 자전 추가 / src/meme/data.js, src/meme/kkang.js, spec.md, design.md, prompt.txt, work-log.md / 특성 이름을 바꾸고 위성 이미지가 6초에 한 바퀴 자전하도록 했다.
+2026-12-09 03:00 / 한강 이펙트 이미지 정리 / assets/images/attacks/frozen-hangang-03.png, src/meme/data.js, src/meme/scene.js, design.md, prompt.txt, work-log.md / 얼음 질감을 단순화하고 이미지 경계를 투명하게 처리한 시안을 게임에 연결했다.
+2026-12-09 03:01 / LIGHTNING 낙뢰 이펙트 크기 수정 / src/meme/take-l.js, spec.md, prompt.txt, work-log.md / 증가한 피해 범위에 비례해 번개 굵기와 인물 이펙트를 확대했다.
+2026-12-09 03:04 / 유물과 상자 관련 기능 및 명세 제거 / src/meme/scene.js, index.html, assets/styles/meme-game.css, spec.md, prompt.txt, work-log.md / 웨이브 종료 상자 생성과 유물 UI·기획 내용을 삭제했다.
+2026-12-09 03:05 / 한강 공격 주기 조정 / src/meme/data.js, spec.md, prompt.txt, work-log.md / 기본 피해 간격을 0.25초에서 0.5초로 늘려 특성과 DPS에 반영했다.

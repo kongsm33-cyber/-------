@@ -7,8 +7,7 @@ body { background: #141a23; color: #f6f3e8; font-family: "Malgun Gothic", sans-s
 .eyebrow { color: #c4d49b; letter-spacing: .2em; font-size: 10px; font-weight: bold; }
 .side h2 { font-size: 19px; margin: 10px 0 22px; padding-bottom: 16px; border-bottom: 1px solid #dae7c62b; letter-spacing: -.03em; }
 .side h2 small { float: right; padding: 4px 8px; border-radius: 20px; font-size: 11px; color: #d9efb4; background: #adc77c24; }
-.empty, .hint { color: #b1bdb3; font-size: 12px; line-height: 1.8; }
-.empty { padding: 18px 12px; border: 1px dashed #cedbb532; border-radius: 12px; background: #ffffff08; }
+.hint { color: #b1bdb3; font-size: 12px; line-height: 1.8; }
 .hint { margin-top: 28px; }
 .game-frame { width: 100%; height: 100%; position: relative; overflow: hidden; background: #687554; }
 #game, #game canvas { display: block; width: 100%; height: 100%; touch-action: none; }

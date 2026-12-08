@@ -28,7 +28,9 @@ class MemeBattle extends Phaser.Scene {
     this.load.image('bolt', `${BASE}attacks/jjirijjiri-bolt-01.png`);
     this.load.image('outline', `${BASE}attacks/jjirijjiri-outline-01.png`);
     this.load.image('tropicana', `${BASE}attacks/tropicana-projectile-02.png`);
-    this.load.image('take-l', `${BASE}attacks/l-take-area-03.png`);
+    this.load.image('take-l', `${BASE}attacks/l-lightning-outline-03.png`);
+    this.load.image('hangang', `${BASE}attacks/frozen-hangang-03.png`);
+    for (const n of ['01', '02', '03']) this.load.image(`kkang-${n}`, `${BASE}attacks/kkang-orbit-${n}.png`);
     for (const color of ['yellow', 'orange', 'red']) this.load.image(`xp-${color}`, `${BASE}effects/xp-orb-${color}-02.png`);
   }
 
@@ -74,11 +76,13 @@ class MemeBattle extends Phaser.Scene {
     this.pickups = [];
     this.projectiles = [];
     this.effects = [];
+    this.kkangOrbits = [];
+    this.kkangAngle = 0;
+    this.hangang = null;
     this.impactCount = 0;
     this.playHitSound = window.MemeGame.createHitSound();
-    this.chests = [];
     this.cooldowns = { fan: 0, sweet: 0, shock: 0, tropicana: 0, take_l: 0 };
-    this.takeLBurst = null;
+    this.takeLStrikes = [];
     this.sweetBurst = null;
     this.tropicanaBurst = null;
     this.shockBurst = null;
@@ -126,7 +130,6 @@ class MemeBattle extends Phaser.Scene {
     this.drawGround();
     const wave = this.elapsed >= 60 && this.elapsed % 60 < 30;
     if (wave && !this.wasWave) flashWave();
-    if (!wave && this.wasWave) this.makeChest();
     this.wasWave = wave;
     this.spawnTimer += dt;
     const interval = wave ? .125 : .25;
@@ -137,6 +140,9 @@ class MemeBattle extends Phaser.Scene {
     this.drawHealthBar();
     if (this.gameOver) { updateHud(this); return; }
     this.attack();
+    window.MemeGame.updateTakeL(this);
+    window.MemeGame.updateKkang(this, dt);
+    window.MemeGame.updateHangang(this);
     this.updateProjectiles(dt);
     this.updateEffects(dt);
     this.collectPickups();
@@ -198,8 +204,8 @@ class MemeBattle extends Phaser.Scene {
       const sprite = enemy.sprite;
       const dx = this.player.x - sprite.x, dy = this.player.y - sprite.y;
       const distance = Math.hypot(dx, dy) || 1;
-      if (this.elapsed < (enemy.controlUntil || 0)) {
-        sprite.setTint(0xb99ae8);
+      if (this.elapsed < (enemy.hangangStunUntil || 0)) {
+        sprite.setTint(0x91d9ff);
       } else if (enemy.knockback) {
         sprite.clearTint();
         const push = enemy.knockback;
@@ -276,19 +282,6 @@ class MemeBattle extends Phaser.Scene {
       const fan = this.add.image(this.player.x + Math.cos(start) * 45, this.player.y + Math.sin(start) * 45, 'fan-01', 'fan').setOrigin(.5, .5).setDisplaySize(119.6, 91).setRotation(start + Math.PI / 2).setDepth(5);
       this.effects.push({ kind: 'fan', sprite: fan, angle, age: 0, duration: .25, hits: new Set() });
     }
-    if (this.levels.take_l && !this.takeLBurst && this.elapsed >= this.cooldowns.take_l) {
-      const s = stats('take_l', this.levels.take_l, this.traits.take_l);
-      this.cooldowns.take_l = this.elapsed + s.cooldown;
-      this.takeLBurst = { index: 0, count: this.traits.take_l === 'ice_age' ? 3 : 1, next: this.elapsed, stats: s, trait: this.traits.take_l };
-    }
-    if (this.takeLBurst) {
-      const burst = this.takeLBurst;
-      while (burst.index < burst.count && this.elapsed >= burst.next) {
-        this.castTakeL(burst.stats, burst.trait, burst.index);
-        burst.index++; burst.next += .25;
-      }
-      if (burst.index >= burst.count) this.takeLBurst = null;
-    }
     if (this.levels.sweet && !this.sweetBurst && this.elapsed >= this.cooldowns.sweet) {
       const count = stats('sweet', this.levels.sweet, this.traits.sweet).count;
       this.sweetBurst = { remaining: count, total: count, index: 0, next: this.elapsed, trait: this.traits.sweet };
@@ -347,22 +340,6 @@ class MemeBattle extends Phaser.Scene {
       if (!burst.remaining) this.shockBurst = null;
     }
     this.enemies = this.enemies.filter((enemy) => !enemy.dead);
-  }
-
-  castTakeL(s, trait, index) {
-    const radius = 120 * s.size * (trait === 'ice_age' ? Math.pow(1.5, index) : 1);
-    const x = this.player.x, y = this.player.y;
-    const sprite = this.add.image(x, y, 'take-l').setDisplaySize(radius * 2, radius * 2).setDepth(1.5);
-    this.effects.push({ kind: 'take-l', sprite, age: 0, duration: .2 });
-    for (const enemy of this.enemies) {
-      if (enemy.dead) continue;
-      const distance = Math.hypot(enemy.sprite.x - x, enemy.sprite.y - y);
-      if (distance <= radius) this.damage(enemy, s.damage);
-      if (!enemy.dead && distance <= radius * (trait === 'absolute_zero' ? 1.3 : 1)) {
-        enemy.knockback = null;
-        enemy.controlUntil = Math.max(enemy.controlUntil || 0, this.elapsed + (trait === 'absolute_zero' ? 1.25 : 1));
-      }
-    }
   }
 
   makeProjectile(kind, angle, index, trait) {
@@ -551,13 +528,6 @@ class MemeBattle extends Phaser.Scene {
     if (this.pendingXp <= .000001) { this.pendingXp = 0; this.xpRate = 200; }
   }
 
-  makeChest() {
-    const chest = this.add.container(this.player.x, this.player.y).setDepth(1);
-    const body = this.add.rectangle(0, 2, 20, 14, 0x9a5c2a).setStrokeStyle(2, 0x4a2d1b);
-    const lid = this.add.rectangle(0, -6, 20, 6, 0xd09a52).setStrokeStyle(2, 0x4a2d1b);
-    chest.add([body, lid]);
-    this.chests.push(chest);
-  }
 }
 
 window.MemeGame.MemeBattle = MemeBattle;
