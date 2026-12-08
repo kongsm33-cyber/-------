@@ -2,89 +2,30 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>수학 전투</title>
-    <link rel="stylesheet" href="assets/styles/game.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>한국 밈 안 피하기</title>
+    <link rel="stylesheet" href="assets/styles/meme-game.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script defer src="src/meme/data.js"></script>
+    <script defer src="src/meme/ui.js"></script>
+    <script defer src="src/meme/scene.js"></script>
+    <script defer src="src/meme/main.js"></script>
   </head>
   <body>
-    <main id="game-shell">
-      <div id="game"></div>
-      <img id="librarian" src="assets/images/librarian-large-face.png" alt="" />
-      <p id="game-error" hidden></p>
+    <main class="layout">
+      <aside class="side left" hidden><p class="eyebrow">COLLECTION</p><h2>보유 유물</h2><p class="empty">아직 발견한 유물이 없어요.</p></aside>
+      <section class="game-frame" aria-label="게임 화면">
+        <div id="game"></div>
+        <div class="hud">
+          <div class="experience" aria-label="경험치"><div id="experience-fill"></div></div>
+          <div class="wave-group"><span id="wave-icon" class="wave-icon" aria-label="웨이브 대기 중">😴</span><div class="wave"><span id="wave-fill"></span></div></div>
+          <div class="hud-row"><span id="level">LV 1</span><span id="clock">00:00</span></div>
+        </div>
+        <div id="flash" class="flash"></div>
+        <div id="overlay" class="overlay" hidden></div>
+      </section>
+      <aside class="side right" hidden><p class="eyebrow">MY MEMES</p><h2>보유 밈 <small id="meme-count">0 / 4</small></h2><div id="meme-slots" class="slots"></div><p class="hint">방향키로 이동<br />모바일에서는 화면을 드래그</p></aside>
     </main>
-    <script type="module">
-      import { createOneStore } from "./src/oneStore.js";
-
-      const phaserSources = [
-        "https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js",
-        "https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js",
-      ];
-
-      const oneStore = createOneStore();
-      window.oneStore = oneStore;
-      try {
-        const { createSDK } = await import("https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js");
-        await oneStore.initialize(createSDK);
-      } catch (error) {
-        console.warn("원스토어 SDK 없이 실행합니다.", error);
-      }
-
-      let loaded = 0;
-      function reportLoaded() { oneStore.progress(Math.floor(++loaded / 7 * 100)); }
-
-      function startGame() {
-        const sources = ["src/data/mathCards.js", "src/battle/BattleState.js", "src/scenes/BattleScene.js"];
-        const images = { energy: "assets/images/energy-token.png", drawDeck: "assets/images/draw-deck.png", discardDeck: "assets/images/discard-deck.png" };
-        window.battleImages = {};
-        function loadScript(index) {
-          if (index === sources.length) {
-            oneStore.start().finally(() => {
-              const script = document.createElement("script");
-              script.src = "src/game.js";
-              script.onerror = showScriptError;
-              document.body.append(script);
-            });
-            return;
-          }
-          const script = document.createElement("script");
-          script.src = sources[index];
-          script.onload = () => { reportLoaded(); loadScript(index + 1); };
-          script.onerror = showScriptError;
-          document.body.append(script);
-        }
-        function showScriptError() {
-          const error = document.querySelector("#game-error");
-          error.hidden = false;
-          error.textContent = "게임 파일을 불러오지 못했습니다. 파일이 모두 있는지 확인하세요.";
-        }
-        Promise.all(Object.entries(images).map(([key, src]) => new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => { window.battleImages[key] = image; reportLoaded(); resolve(); };
-          image.onerror = reject;
-          image.src = src;
-        }))).then(() => loadScript(0)).catch(() => {
-          const error = document.querySelector("#game-error");
-          error.hidden = false;
-          error.textContent = "전투 이미지를 불러오지 못했습니다. 이미지 파일을 확인하세요.";
-        });
-      }
-
-      function loadPhaser(index) {
-        if (index === phaserSources.length) {
-          const error = document.querySelector("#game-error");
-          error.hidden = false;
-          error.textContent = "게임 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침하세요.";
-          return;
-        }
-
-        const phaserScript = document.createElement("script");
-        phaserScript.src = phaserSources[index];
-        phaserScript.onload = () => { reportLoaded(); startGame(); };
-        phaserScript.onerror = () => loadPhaser(index + 1);
-        document.head.append(phaserScript);
-      }
-
-      loadPhaser(0);
-    </script>
+    <p id="load-error" class="load-error" hidden>게임을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어주세요.</p>
   </body>
 </html>

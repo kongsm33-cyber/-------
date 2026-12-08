@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 28px 16px;
+  background: #edf3f7;
+  color: #26364a;
+  font-family: sans-serif;
+  text-align: center;
+}
+main { max-width: 760px; margin: auto; }
+h1 { margin: 0 0 10px; font-size: 1.5rem; }
+p { line-height: 1.5; }
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #667451;
+}
+.note { color: #5c6c7c; font-size: 0.9rem; }
