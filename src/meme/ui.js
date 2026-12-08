@@ -1,5 +1,5 @@
 (function () {
-const { MEMES, upgradeText } = window.MemeGame;
+const { MEMES, TRAITS, upgradeText } = window.MemeGame;
 
 const $ = (id) => document.getElementById(id);
 const overlay = $('overlay');
@@ -31,7 +31,7 @@ function flashWave() {
 
 function showChoices(level, levels, onChoose) {
   const full = Object.values(levels).filter((value) => value > 0).length >= 4;
-  const ids = Object.keys(MEMES).filter((id) => levels[id] < 6 && (!full || levels[id] > 0));
+  const ids = Object.keys(MEMES).filter((id) => levels[id] < 7 && (!full || levels[id] > 0));
   if (!ids.length) return false;
   overlay.hidden = false;
   overlay.innerHTML = `<p class="overlay-level">현재 레벨 : ${level}</p><h1>밈 선택</h1><div class="choices"></div>`;
@@ -62,11 +62,25 @@ function showChoices(level, levels, onChoose) {
   return true;
 }
 
+function showTraits(id, onChoose) {
+  overlay.hidden = false;
+  overlay.innerHTML = `<p class="overlay-level">${MEMES[id].name} LV 7</p><h1>특성 선택</h1><div class="choices"></div>`;
+  const list = overlay.querySelector('.choices');
+  for (const trait of TRAITS[id]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'choice';
+    button.innerHTML = `<img src="${MEMES[id].image}" alt=""><div class="choice-body"><div class="choice-title">${trait.name}</div><p>${trait.description}</p></div>`;
+    button.addEventListener('click', () => { overlay.hidden = true; onChoose(trait.id); }, { once: true });
+    list.append(button);
+  }
+}
+
 function showGameOver(seconds) {
   overlay.hidden = false;
   overlay.innerHTML = `<div class="result"><h1>다시 도전!</h1><p>${Math.floor(seconds / 60)}분 ${Math.floor(seconds % 60)}초 생존했어요.</p><button type="button">다시 시작</button></div>`;
   overlay.querySelector('button').addEventListener('click', () => location.reload());
 }
 
-Object.assign(window.MemeGame, { renderSlots, updateHud, flashWave, showChoices, showGameOver });
+Object.assign(window.MemeGame, { renderSlots, updateHud, flashWave, showChoices, showTraits, showGameOver });
 })();
