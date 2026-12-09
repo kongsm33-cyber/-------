@@ -98,7 +98,7 @@ function enemyPool(seconds) {
 
 function enemyHealth(levels, traits = {}, elapsed = 0) {
   const weights = { sweet: .5, tropicana: .3, shock: 1, take_l: .5, kkang: .5, hangang: .5 };
-  return (60 + Object.entries(levels).reduce((total, [id, level]) => {
+  return (600 + Object.entries(levels).reduce((total, [id, level]) => {
     const s = stats(id, level, traits[id]);
     if (!s) return total;
     const duration = id === 'sweet' ? s.cooldown + (s.count - 1) * .1 : s.cooldown;

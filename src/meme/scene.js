@@ -6,6 +6,7 @@ const ENEMIES = {
   tralalero: 'tralalero-new-walk', bombardiro: 'bombardiro-flying', lirili: 'lirili-larila-walk',
   brr: 'brr-brr-patapim-walk', chimp: 'chimpanzini-bananini-v2-walk',
   cappuccino: 'cappuccino-assassino-walk', vaca: 'la-vaca-saturno-saturnita-v5-walk',
+  sahur: 'tung-tung-sahur-v2-walk',
 };
 const DIRECTIONS = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
 const BASE = 'assets/images/';
@@ -18,8 +19,9 @@ class MemeBattle extends Phaser.Scene {
     for (const dir of DIRECTIONS) for (const n of ['01', '02']) this.load.image(`player-${dir}-${n}`, `${BASE}player/player-ghost-${dir === 'down' ? 'idle' : dir}-${n}.png`);
     this.load.image('player-idle', `${BASE}player/player-ghost-idle-01.png`);
     for (const [key, file] of Object.entries(ENEMIES)) {
-      this.load.image(`${key}-01`, `${BASE}enemies/normal/${file}-01.png`);
-      if (key !== 'bombardiro') this.load.image(`${key}-02`, `${BASE}enemies/normal/${file}-02.png`);
+      const folder = key === 'sahur' ? 'special' : 'normal';
+      this.load.image(`${key}-01`, `${BASE}enemies/${folder}/${file}-01.png`);
+      if (key !== 'bombardiro') this.load.image(`${key}-02`, `${BASE}enemies/${folder}/${file}-02.png`);
     }
     for (const n of ['01', '02']) {
       this.load.image(`fan-${n}`, `${BASE}attacks/fan-swing-${n}.png`);
@@ -91,6 +93,7 @@ class MemeBattle extends Phaser.Scene {
     this.spawnTimer = 0;
     this.orbSpawnTimer = 0;
     this.wasWave = false;
+    this.nextSahur = 0;
     this.choosing = false;
     this.gameOver = false;
     this.maxed = false;
@@ -135,7 +138,11 @@ class MemeBattle extends Phaser.Scene {
       showWaveNotice(true);
       this.gameAudio.playWave();
       this.cameras.main.shake(120, .0012);
+      if (this.elapsed >= 120) this.nextSahur = this.elapsed;
     } else if (!wave && this.wasWave) showWaveNotice(false);
+    if (wave && this.elapsed >= 120) {
+      while (this.elapsed >= this.nextSahur) { this.spawnSahur(); this.nextSahur += 5; }
+    }
     this.wasWave = wave;
     this.spawnTimer += dt;
     const interval = wave ? .125 : .25;
@@ -205,6 +212,15 @@ class MemeBattle extends Phaser.Scene {
     this.enemies.push({ kind, sprite, health: enemyHealth(this.levels, this.traits, this.elapsed), dead: false });
   }
 
+  spawnSahur() {
+    const angle = Math.random() * Math.PI * 2;
+    const dx = Math.cos(angle), dy = Math.sin(angle);
+    const distance = Math.min((this.cameras.main.width / 4) / (Math.abs(dx) || .00001), 360 / (Math.abs(dy) || .00001)) + 52;
+    const sprite = this.add.image(this.player.x + dx * distance, this.player.y + dy * distance, 'sahur-01').setDepth(2);
+    sprite.setDisplaySize(68.4, 68.4 * sprite.height / sprite.width);
+    this.enemies.push({ kind: 'sahur', sprite, health: 20, dead: false, directionX: -dx, directionY: -dy, spawnedAt: this.elapsed });
+  }
+
   updateEnemies(dt) {
     const frame = Math.floor(this.elapsed) % 2 ? '02' : '01';
     for (const enemy of this.enemies) {
@@ -223,17 +239,20 @@ class MemeBattle extends Phaser.Scene {
         if (push.age >= push.duration) enemy.knockback = null;
       } else if (this.elapsed >= (enemy.staggerUntil || 0)) {
         sprite.clearTint();
-        sprite.x += dx / distance * 42 * dt; sprite.y += dy / distance * 42 * dt;
+        if (enemy.kind === 'sahur') {
+          sprite.x += enemy.directionX * 150 * dt; sprite.y += enemy.directionY * 150 * dt;
+        } else { sprite.x += dx / distance * 42 * dt; sprite.y += dy / distance * 42 * dt; }
       } else sprite.clearTint();
       const hitProgress = Math.max(0, (enemy.hitUntil || 0) - this.elapsed) / .12;
       const textureFrame = enemy.kind === 'bombardiro' ? '01' : frame;
       sprite.setTexture(`${enemy.kind}-${textureFrame}${hitProgress > 0 ? '-hit' : ''}`);
-      sprite.setDisplaySize(68.4 * (1 + .14 * hitProgress), 68.4 * sprite.height / sprite.width * (1 - .14 * hitProgress)).setFlipX(dx < 0);
+      sprite.setDisplaySize(68.4 * (1 + .14 * hitProgress), 68.4 * sprite.height / sprite.width * (1 - .14 * hitProgress)).setFlipX(enemy.kind === 'sahur' ? enemy.directionX < 0 : dx < 0);
       if (Math.hypot(this.player.x - sprite.x, this.player.y - sprite.y) < 33 && this.invulnerable <= 0) {
         this.health -= 20 + .1 * Math.min(this.elapsed, 300);
         this.invulnerable = 1;
         if (this.health <= 0) { this.gameOver = true; this.bestiary.recordTime(this.elapsed); showGameOver(this.elapsed); return; }
       }
+      if (enemy.kind === 'sahur' && this.elapsed - enemy.spawnedAt > 15 && (sprite.x < this.cameras.main.worldView.x - 100 || sprite.x > this.cameras.main.worldView.right + 100 || sprite.y < this.cameras.main.worldView.y - 100 || sprite.y > this.cameras.main.worldView.bottom + 100)) { enemy.dead = true; sprite.destroy(); }
     }
   }
 
@@ -248,7 +267,7 @@ class MemeBattle extends Phaser.Scene {
   damage(enemy, amount) {
     if (enemy.dead) return;
     this.playHitSound();
-    enemy.health -= amount;
+    enemy.health -= enemy.kind === 'sahur' ? 1 : amount;
     const defeated = enemy.health <= 0;
     enemy.hitUntil = this.elapsed + .12;
     if (!defeated && this.elapsed >= (enemy.nextStagger || 0)) {

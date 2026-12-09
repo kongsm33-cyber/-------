@@ -1,12 +1,13 @@
 (function () {
 const entries = [
-  { id: 'tralalero', name: '트랄랄레로 트랄랄라', file: 'tralalero-new-walk-01.png', time: '처음부터 출현' },
-  { id: 'bombardiro', name: '봄바르딜로 크로코딜로', file: 'bombardiro-flying-01.png', time: '처음부터 출현' },
-  { id: 'lirili', name: '릴릴리 라릴라', file: 'lirili-larila-walk-01.png', time: '30초에 출현' },
-  { id: 'brr', name: '브르 브르 파타핌', file: 'brr-brr-patapim-walk-01.png', time: '1분에 출현' },
-  { id: 'chimp', name: '침판지니 바나니니', file: 'chimpanzini-bananini-v2-walk-01.png', time: '3분에 출현' },
-  { id: 'cappuccino', name: '카푸치노 아사시노', file: 'cappuccino-assassino-walk-01.png', time: '4분에 출현' },
-  { id: 'vaca', name: '라 바카 사투르노 사투르니타', file: 'la-vaca-saturno-saturnita-v5-walk-01.png', time: '5분에 출현' },
+  { id: 'tralalero', name: '트랄랄레로 트랄랄라', file: 'tralalero-new-walk-01.png', time: '0:00' },
+  { id: 'bombardiro', name: '봄바르딜로 크로코딜로', file: 'bombardiro-flying-01.png', time: '0:00' },
+  { id: 'lirili', name: '릴릴리 라릴라', file: 'lirili-larila-walk-01.png', time: '0:30' },
+  { id: 'brr', name: '브르 브르 파타핌', file: 'brr-brr-patapim-walk-01.png', time: '1:00' },
+  { id: 'chimp', name: '침판지니 바나니니', file: 'chimpanzini-bananini-v2-walk-01.png', time: '3:00' },
+  { id: 'cappuccino', name: '카푸치노 아사시노', file: 'cappuccino-assassino-walk-01.png', time: '4:00' },
+  { id: 'vaca', name: '라 바카 사투르노 사투르니타', file: 'la-vaca-saturno-saturnita-v5-walk-01.png', time: '5:00' },
+  { id: 'sahur', name: '퉁퉁퉁 사후르', file: 'tung-tung-sahur-v2-walk-01.png', time: '???', special: true },
 ];
 const storageKey = 'meme-game-enemies-seen';
 const recordKey = 'meme-game-best-survival';
@@ -33,8 +34,8 @@ function createBestiary(scene) {
     record.textContent = bestTime === null ? '최고 기록  —' : `최고 기록  ${Math.floor(seconds / 60)}분 ${String(seconds % 60).padStart(2, '0')}초`;
     grid.innerHTML = entries.map((entry) => {
       const found = seen.has(entry.id);
-      return `<article class="bestiary-card${found ? ' is-found' : ' is-locked'}"><div class="bestiary-portrait"><img src="assets/images/enemies/normal/${entry.file}" alt="">${found ? '<span class="bestiary-found-mark" aria-hidden="true">✓</span>' : '<span class="bestiary-question" aria-hidden="true">?</span>'}</div><div class="bestiary-card-info"><h3>${found ? entry.name : '???'}</h3><p>${found ? '발견 완료' : entry.time}</p></div></article>`;
-    }).join('') + '<div class="bestiary-card bestiary-card--empty" aria-hidden="true"></div>';
+      return `<article class="bestiary-card${found ? ' is-found' : ' is-locked'}"><div class="bestiary-portrait"><img src="assets/images/enemies/${entry.special ? 'special' : 'normal'}/${entry.file}" alt="">${found ? '<span class="bestiary-found-mark" aria-hidden="true">✓</span>' : '<span class="bestiary-question" aria-hidden="true">?</span>'}</div><div class="bestiary-card-info"><h3>${found ? entry.name : entry.special ? 'hidden' : '???'}</h3><p>${found ? '발견 완료' : entry.time}</p></div></article>`;
+    }).join('');
   }
   function open() {
     if (scene.choosing || scene.gameOver || !panel.hidden) return;

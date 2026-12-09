@@ -79,6 +79,7 @@ function createGameAudio(memes) {
   }
   window.addEventListener('pointerdown', startMusic);
   window.addEventListener('keydown', startMusic);
+  startMusic();
 
   return {
     playWave() {

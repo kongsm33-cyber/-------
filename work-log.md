@@ -49,3 +49,12 @@
 2026-12-09 14:03 / 적 도감 밝기와 수집 표시 개선 / index.html, src/meme/bestiary.js, assets/styles/meme-game.css, design.md, prompt.txt, work-log.md / 이름 영역의 밝기를 낮추고 발견 표시와 진행도를 추가해 수집 상태를 강조했다.
 2026-12-09 14:09 / 도감 미발견 이름 및 웨이브 안내 디자인 변경 / src/meme/bestiary.js, src/meme/ui.js, index.html, assets/styles/meme-game.css, spec.md, design.md, prompt.txt, work-log.md / 미발견 이름을 가리고 웨이브 시작과 완료 안내를 간결하게 다듬었다.
 2026-12-09 14:12 / 도감 상단 최고 생존 기록 표시 / index.html, assets/styles/meme-game.css, src/meme/bestiary.js, src/meme/scene.js, spec.md, design.md, prompt.txt, work-log.md / 발견 진행도를 최고 생존 시간으로 바꾸고 게임 종료 시 브라우저에 갱신한다.
+2026-12-09 14:15 / 초기 부채 공격과 적 체력 확인 / prompt.txt, work-log.md / 부채 500 피해와 밈이 없는 적의 기본 체력 60을 비교했다.
+2026-12-09 14:17 / 일반 적 기본 체력 상수 변경 / src/meme/data.js, spec.md, prompt.txt, work-log.md / 초기 적 체력 상수를 60에서 600으로 바꿨다.
+2026-12-09 14:36 / 사후르 특수 몬스터 및 도감 추가 / src/meme/scene.js, src/meme/bestiary.js, spec.md, design.md, prompt.txt, work-log.md / 2분 이후 빅웨이브의 5초 간격 직진과 20회 피격 규칙 및 숨김 도감 칸을 구현했다.
+2026-12-09 14:45 / 적 도감 출현 시간 표기 간결화 / src/meme/bestiary.js, spec.md, design.md, prompt.txt, work-log.md / 일반 적 출현 시간을 분:초로 바꾸고 사후르 출현 정보를 감췄다.
+2026-12-09 15:03 / 게임 시작 화면 이미지 시안 제작 / assets/images/backgrounds/start-screen-concept-01.png, prompt.txt, work-log.md / 참고 이미지의 푸른 밤 분위기와 기존 유령을 사용해 가로형 시작 화면을 만들었다.
+2026-12-09 15:06 / 풀밭 위 한옥 시작 화면 시안 제작 / assets/images/backgrounds/start-screen-concept-02.png, prompt.txt, work-log.md / 게임 풀밭을 참고해 한옥 마루에 앉은 유령을 표현했다.
+2026-12-09 15:08 / 시작 화면 버튼 문구 변경 / assets/images/backgrounds/start-screen-concept-03.png, prompt.txt, work-log.md / 기존 시안을 유지하면서 버튼 문구를 시작하기!로 수정했다.
+2026-12-09 15:13 / 시작 화면과 전투 시작 버튼 연결 / index.html, assets/styles/meme-game.css, src/meme/main.js, src/meme/game-audio.js, spec.md, design.md, prompt.txt, work-log.md / 이미지 비율을 유지하고 버튼 입력 전에는 전투가 시작되지 않도록 했다.
+2026-12-09 15:32 / 시작 화면 이미지 양옆 확장 및 적용 / assets/images/backgrounds/start-screen-concept-04.png, index.html, assets/styles/meme-game.css, design.md, prompt.txt, work-log.md / 한옥 양옆 풍경을 넓히고 가로 화면을 채우며 버튼이 그림과 겹치도록 조정했다.

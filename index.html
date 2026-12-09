@@ -19,7 +19,13 @@
     <script defer src="src/meme/main.js"></script>
   </head>
   <body>
-    <main class="layout">
+    <section id="start-screen" class="start-screen" aria-label="한국 밈 안 피하기 시작 화면">
+      <div class="start-screen__art">
+        <img src="assets/images/backgrounds/start-screen-concept-04.png" alt="풀밭 위 한옥에 앉아 있는 가면 쓴 유령" />
+        <button type="button" id="start-game" class="start-screen__button" aria-label="시작하기!"></button>
+      </div>
+    </section>
+    <main class="layout" hidden>
       <section class="game-frame" aria-label="게임 화면">
         <div id="game"></div>
         <div class="hud">
