@@ -11,6 +11,7 @@
     <script defer src="src/meme/game-audio.js"></script>
     <script defer src="src/meme/hit-sound.js"></script>
     <script defer src="src/meme/ui.js"></script>
+    <script defer src="src/meme/bestiary.js"></script>
     <script defer src="src/meme/kkang.js"></script>
     <script defer src="src/meme/hangang.js"></script>
     <script defer src="src/meme/take-l.js"></script>
@@ -23,11 +24,14 @@
         <div id="game"></div>
         <div class="hud">
           <div class="experience" aria-label="경험치"><div id="experience-fill"></div></div>
+          <button type="button" id="bestiary-open" class="bestiary-open" aria-label="적 도감 열기" title="적 도감 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.3-.9 6.1-.5 9 1.4 2.9-1.9 5.7-2.3 9-1.4v12.6c-3.3-.9-6.1-.5-9 1.4-2.9-1.9-5.7-2.3-9-1.4zM12 7v12.5"/></svg></button>
           <div class="wave-group"><span id="wave-icon" class="wave-icon" aria-label="웨이브 대기 중">😴</span><div class="wave"><span id="wave-fill"></span></div></div>
           <div class="hud-row"><span id="level">LV 1</span><span id="clock">00:00</span></div>
         </div>
         <div id="flash" class="flash"></div>
+        <div id="wave-notice" class="wave-notice" aria-live="polite"><div class="wave-notice__backdrop"></div><div class="wave-notice__content"><span class="wave-notice__label"></span><div class="wave-notice__text"></div></div></div>
         <div id="overlay" class="overlay" hidden></div>
+        <div id="bestiary" class="bestiary" hidden role="dialog" aria-modal="true" aria-labelledby="bestiary-title"><section class="bestiary-panel"><header class="bestiary-header"><div><p class="bestiary-eyebrow">ENEMY ARCHIVE</p><h2 id="bestiary-title">적 도감</h2><p id="bestiary-record" class="bestiary-record"></p></div><button type="button" id="bestiary-close" class="bestiary-close" aria-label="도감 닫기">×</button></header><div id="bestiary-grid" class="bestiary-grid"></div></section></div>
       </section>
       <aside class="side right" hidden><p class="eyebrow">MY MEMES</p><h2>보유 밈 <small id="meme-count">0 / 4</small></h2><div id="meme-slots" class="slots"></div><p class="hint">방향키로 이동<br />모바일에서는 화면을 드래그</p></aside>
     </main>

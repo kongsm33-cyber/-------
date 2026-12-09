@@ -56,7 +56,7 @@ function stats(id, level, trait) {
     if (trait === 'high_voltage') s.dpsFactor = 2;
     if (trait === 'superconductivity') s.damage *= 3;
   } else if (id === 'hangang') {
-    s = { damage: 100 * (1 + (level >= 3 ? .5 : 0) + (level >= 6 ? .5 : 0)), count: 1, size: 1 + (level >= 2 ? .15 : 0) + (level >= 4 ? .15 : 0) + (level >= 5 ? .2 : 0), cooldown: .5, dpsFactor: 1 };
+    s = { damage: 100 * (1 + (level >= 3 ? .5 : 0) + (level >= 6 ? .5 : 0)), count: 1, size: 1 + (level >= 2 ? .15 : 0) + (level >= 4 ? .15 : 0) + (level >= 5 ? .2 : 0), cooldown: .25, dpsFactor: 1 };
     if (trait === 'flood') { s.damage *= 1.8; s.size *= 1.3; }
     if (trait === 'cold') s.cooldown *= .9;
     if (trait === 'walking_cat') { s.damage *= 5; s.cooldown *= 3; }

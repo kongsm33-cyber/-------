@@ -20,13 +20,31 @@ function updateHud(state) {
   $('wave-fill').style.width = `${(state.elapsed % 30) / 30 * 100}%`;
   $('wave-fill').classList.toggle('red', Math.floor(state.elapsed / 30) % 2 === 1);
   const active = state.elapsed >= 60 && state.elapsed % 60 < 30;
+  const warning = !active && state.elapsed % 60 >= 57;
+  const approaching = !active && state.elapsed % 60 >= 50;
+  const group = document.querySelector('.wave-group');
+  group.classList.toggle('is-approaching', approaching);
+  group.classList.toggle('is-warning', warning);
+  group.classList.toggle('is-active', active);
   $('wave-icon').textContent = active ? '☠' : '😴';
-  $('wave-icon').setAttribute('aria-label', active ? '빅웨이브 진행 중' : '웨이브 대기 중');
+  $('wave-icon').setAttribute('aria-label', active ? '빅웨이브 진행 중' : warning ? '빅웨이브 곧 시작' : '웨이브 대기 중');
 }
 
-function flashWave() {
-  $('flash').classList.add('active');
-  setTimeout(() => $('flash').classList.remove('active'), 100);
+let waveNoticeTimer;
+function showWaveNotice(active) {
+  const notice = $('wave-notice');
+  const flash = $('flash');
+  clearTimeout(waveNoticeTimer);
+  notice.className = 'wave-notice';
+  void notice.offsetWidth;
+  notice.querySelector('.wave-notice__text').textContent = active ? '빅웨이브' : '웨이브 돌파';
+  notice.querySelector('.wave-notice__label').textContent = active ? 'WAVE APPROACHING' : 'WAVE CLEARED';
+  notice.classList.add(active ? 'wave-notice--start' : 'wave-notice--clear');
+  if (active) {
+    flash.classList.add('active');
+    setTimeout(() => flash.classList.remove('active'), 100);
+  }
+  waveNoticeTimer = setTimeout(() => { notice.className = 'wave-notice'; }, 1600);
 }
 
 function showChoices(level, levels, onChoose) {
@@ -82,5 +100,5 @@ function showGameOver(seconds) {
   overlay.querySelector('button').addEventListener('click', () => location.reload());
 }
 
-Object.assign(window.MemeGame, { renderSlots, updateHud, flashWave, showChoices, showTraits, showGameOver });
+Object.assign(window.MemeGame, { renderSlots, updateHud, showWaveNotice, showChoices, showTraits, showGameOver });
 })();

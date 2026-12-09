@@ -9,6 +9,7 @@ function createGameAudio(memes) {
     return [id, sound];
   }));
   let boostContext = null;
+  let waveContext = null;
   let shockCopy = null;
   let shockReady = null;
   let disposed = false;
@@ -72,11 +73,28 @@ function createGameAudio(memes) {
 
   function startMusic() {
     if (music.paused) music.play().catch(() => {});
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext && !waveContext) waveContext = new AudioContext();
+    if (waveContext && waveContext.state === 'suspended') waveContext.resume().catch(() => {});
   }
   window.addEventListener('pointerdown', startMusic);
   window.addEventListener('keydown', startMusic);
 
   return {
+    playWave() {
+      if (!waveContext || waveContext.state !== 'running') return;
+      const now = waveContext.currentTime;
+      const tone = waveContext.createOscillator();
+      const gain = waveContext.createGain();
+      tone.type = 'sine';
+      tone.frequency.setValueAtTime(105, now);
+      tone.frequency.exponentialRampToValueAtTime(48, now + .24);
+      gain.gain.setValueAtTime(.001, now);
+      gain.gain.exponentialRampToValueAtTime(.18, now + .015);
+      gain.gain.exponentialRampToValueAtTime(.001, now + .32);
+      tone.connect(gain); gain.connect(waveContext.destination);
+      tone.start(now); tone.stop(now + .32);
+    },
     playChoice(id) {
       if (id === 'shock') {
         const ready = prepareShock();
@@ -110,6 +128,7 @@ function createGameAudio(memes) {
       Object.values(choices).forEach((sound) => sound.pause());
       if (shockCopy) shockCopy.pause();
       if (boostContext) boostContext.close();
+      if (waveContext) waveContext.close();
     },
   };
 }

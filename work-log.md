@@ -40,3 +40,12 @@
 2026-12-09 03:01 / LIGHTNING 낙뢰 이펙트 크기 수정 / src/meme/take-l.js, spec.md, prompt.txt, work-log.md / 증가한 피해 범위에 비례해 번개 굵기와 인물 이펙트를 확대했다.
 2026-12-09 03:04 / 유물과 상자 관련 기능 및 명세 제거 / src/meme/scene.js, index.html, assets/styles/meme-game.css, spec.md, prompt.txt, work-log.md / 웨이브 종료 상자 생성과 유물 UI·기획 내용을 삭제했다.
 2026-12-09 03:05 / 한강 공격 주기 조정 / src/meme/data.js, spec.md, prompt.txt, work-log.md / 기본 피해 간격을 0.25초에서 0.5초로 늘려 특성과 DPS에 반영했다.
+2026-12-09 09:40 / 빅웨이브 시각 연출 개선안 검토 / prompt.txt, work-log.md / 현재 붉은 화면과 웨이브 바를 확인해 가독성과 시각적 완성도를 고려한 방안을 정리했다.
+2026-12-09 13:11 / 빅웨이브 연출 및 한강 공격 간격 조정 / index.html, assets/styles/meme-game.css, src/meme/ui.js, src/meme/scene.js, src/meme/game-audio.js, src/meme/data.js, spec.md, design.md, prompt.txt, work-log.md / 웨이브 예고와 시작·돌파 연출을 추가하고 한강 피해 간격을 0.25초로 복원했다.
+2026-12-09 13:41 / 일반 적 도감 추가 / index.html, assets/styles/meme-game.css, src/meme/bestiary.js, src/meme/scene.js, spec.md, design.md, prompt.txt, work-log.md / 일곱 일반 적을 세 열로 표시하고 화면에서 발견한 적을 브라우저에 기록한다.
+2026-12-09 13:45 / 적 도감 배열을 4열 2행으로 변경 / assets/styles/meme-game.css, spec.md, design.md, prompt.txt, work-log.md / 일곱 적을 한 화면의 네 열에 배치했다.
+2026-12-09 13:51 / 도감 선택지형 패널 및 이미지 잘림 수정 / src/meme/bestiary.js, assets/styles/meme-game.css, design.md, prompt.txt, work-log.md / 여덟 번째 빈 칸을 만들고 선택지 모양과 이미지 영역의 넘침 방지를 적용했다.
+2026-12-09 13:57 / 도감 실루엣 대비 개선 / assets/styles/meme-game.css, design.md, prompt.txt, work-log.md / 이미지 배경을 밝은 녹회색으로 바꿔 검은 실루엣이 드러나게 했다.
+2026-12-09 14:03 / 적 도감 밝기와 수집 표시 개선 / index.html, src/meme/bestiary.js, assets/styles/meme-game.css, design.md, prompt.txt, work-log.md / 이름 영역의 밝기를 낮추고 발견 표시와 진행도를 추가해 수집 상태를 강조했다.
+2026-12-09 14:09 / 도감 미발견 이름 및 웨이브 안내 디자인 변경 / src/meme/bestiary.js, src/meme/ui.js, index.html, assets/styles/meme-game.css, spec.md, design.md, prompt.txt, work-log.md / 미발견 이름을 가리고 웨이브 시작과 완료 안내를 간결하게 다듬었다.
+2026-12-09 14:12 / 도감 상단 최고 생존 기록 표시 / index.html, assets/styles/meme-game.css, src/meme/bestiary.js, src/meme/scene.js, spec.md, design.md, prompt.txt, work-log.md / 발견 진행도를 최고 생존 시간으로 바꾸고 게임 종료 시 브라우저에 갱신한다.

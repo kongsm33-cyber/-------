@@ -1,6 +1,6 @@
 (function () {
 if (!window.Phaser) return;
-const { MEMES, stats, enemyPool, enemyHealth, renderSlots, updateHud, flashWave, showChoices, showTraits, showGameOver } = window.MemeGame;
+const { MEMES, stats, enemyPool, enemyHealth, renderSlots, updateHud, showWaveNotice, showChoices, showTraits, showGameOver } = window.MemeGame;
 
 const ENEMIES = {
   tralalero: 'tralalero-new-walk', bombardiro: 'bombardiro-flying', lirili: 'lirili-larila-walk',
@@ -36,6 +36,8 @@ class MemeBattle extends Phaser.Scene {
 
   create() {
     this.gameAudio = window.MemeGame.createGameAudio(MEMES);
+    this.bestiary = window.MemeGame.createBestiary(this);
+    this.events.once('shutdown', () => this.bestiary.destroy());
     this.events.once('shutdown', () => this.gameAudio.destroy());
     for (const kind of Object.keys(ENEMIES)) {
       for (const frame of kind === 'bombardiro' ? ['01'] : ['01', '02']) {
@@ -108,7 +110,7 @@ class MemeBattle extends Phaser.Scene {
     }
     this.cameras.main.setZoom(2).centerOn(0, 0);
     this.keys = this.input.keyboard.createCursorKeys();
-    this.input.on('pointerdown', (pointer) => { if (!this.choosing) this.pointerOrigin = { x: pointer.x, y: pointer.y }; });
+    this.input.on('pointerdown', (pointer) => { if (!this.choosing && !this.bestiary.isOpen()) this.pointerOrigin = { x: pointer.x, y: pointer.y }; });
     this.input.on('pointermove', (pointer) => {
       if (!this.pointerOrigin || !pointer.isDown) return;
       this.pointerVector = { x: pointer.x - this.pointerOrigin.x, y: pointer.y - this.pointerOrigin.y };
@@ -121,7 +123,7 @@ class MemeBattle extends Phaser.Scene {
   }
 
   update(_, delta) {
-    if (this.choosing || this.gameOver) return;
+    if (this.choosing || this.gameOver || this.bestiary.isOpen()) return;
     const dt = Math.min(delta / 1000, .05);
     this.elapsed += dt;
     this.invulnerable = Math.max(0, this.invulnerable - dt);
@@ -129,7 +131,11 @@ class MemeBattle extends Phaser.Scene {
     this.cameras.main.centerOn(this.player.x, this.player.y);
     this.drawGround();
     const wave = this.elapsed >= 60 && this.elapsed % 60 < 30;
-    if (wave && !this.wasWave) flashWave();
+    if (wave && !this.wasWave) {
+      showWaveNotice(true);
+      this.gameAudio.playWave();
+      this.cameras.main.shake(120, .0012);
+    } else if (!wave && this.wasWave) showWaveNotice(false);
     this.wasWave = wave;
     this.spawnTimer += dt;
     const interval = wave ? .125 : .25;
@@ -137,6 +143,7 @@ class MemeBattle extends Phaser.Scene {
     this.orbSpawnTimer += dt;
     while (this.orbSpawnTimer >= 1) { this.orbSpawnTimer -= 1; this.spawnNaturalOrb(); }
     this.updateEnemies(dt);
+    this.bestiary.discoverVisible(this.enemies, this.cameras.main.worldView);
     this.drawHealthBar();
     if (this.gameOver) { updateHud(this); return; }
     this.attack();
@@ -225,7 +232,7 @@ class MemeBattle extends Phaser.Scene {
       if (Math.hypot(this.player.x - sprite.x, this.player.y - sprite.y) < 33 && this.invulnerable <= 0) {
         this.health -= 20 + .1 * Math.min(this.elapsed, 300);
         this.invulnerable = 1;
-        if (this.health <= 0) { this.gameOver = true; showGameOver(this.elapsed); return; }
+        if (this.health <= 0) { this.gameOver = true; this.bestiary.recordTime(this.elapsed); showGameOver(this.elapsed); return; }
       }
     }
   }
